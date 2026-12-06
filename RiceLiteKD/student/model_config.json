@@ -1,0 +1,88 @@
+{
+  "backbone": {
+    "act_cfg": {
+      "type": "PReLU"
+    },
+    "dilations": [
+      2,
+      4
+    ],
+    "in_channels": 3,
+    "init_cfg": null,
+    "norm_cfg": {
+      "eps": 0.001,
+      "requires_grad": true,
+      "type": "BN"
+    },
+    "norm_eval": false,
+    "num_blocks": [
+      3,
+      13
+    ],
+    "num_channels": [
+      32,
+      64,
+      128
+    ],
+    "pretrained": null,
+    "reductions": [
+      8,
+      16
+    ],
+    "type": "CGNet",
+    "with_cp": false
+  },
+  "data_preprocessor": {
+    "bgr_to_rgb": true,
+    "mean": [
+      123.675,
+      116.28,
+      103.53
+    ],
+    "pad_val": 0,
+    "seg_pad_val": 255,
+    "size": [
+      512,
+      512
+    ],
+    "std": [
+      58.395,
+      57.12,
+      57.375
+    ],
+    "type": "SegDataPreProcessor"
+  },
+  "decode_head": {
+    "align_corners": false,
+    "channels": 64,
+    "dropout_ratio": 0.1,
+    "in_channels": [
+      35,
+      131,
+      256
+    ],
+    "in_index": [
+      0,
+      1,
+      2
+    ],
+    "loss_decode": {
+      "loss_weight": 1.0,
+      "type": "CrossEntropyLoss",
+      "use_sigmoid": false
+    },
+    "norm_cfg": {
+      "requires_grad": true,
+      "type": "BN"
+    },
+    "num_classes": 2,
+    "refine_blocks": 2,
+    "type": "CGNetRefine7Head"
+  },
+  "pretrained": null,
+  "test_cfg": {
+    "mode": "whole"
+  },
+  "train_cfg": {},
+  "type": "EncoderDecoder"
+}
